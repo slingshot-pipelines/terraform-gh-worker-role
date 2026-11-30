@@ -41,8 +41,6 @@ module "worker_role" {
 - Repositories created before 2026-07-15 must opt in to [immutable subject claims](https://github.blog/changelog/2026-04-23-immutable-subject-claims-for-github-actions-oidc-tokens/) before they can assume the role
 - The role is trusted for every ref and environment of the listed repositories
 
-> **Note:** the trust policy module is currently referenced by branch (`main.tf`). Pin it to a release tag once it is merged and released.
-
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 

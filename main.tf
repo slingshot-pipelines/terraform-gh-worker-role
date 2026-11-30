@@ -1,6 +1,5 @@
 module "trust_policy" {
-  # TODO: pin to a release tag once the trust policy module is merged and released
-  source = "git::https://github.com/slingshot-pipelines/terraform-gh-oidc-trust-policy.git?ref=claude/magical-lamport-nxamw9"
+  source = "git::https://github.com/slingshot-pipelines/terraform-gh-oidc-trust-policy.git?ref=v0"
 
   github_repositories = var.github_repositories
   oidc_provider_arn   = var.oidc_provider_arn
