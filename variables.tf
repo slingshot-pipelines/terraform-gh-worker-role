@@ -5,7 +5,9 @@ variable "name" {
 
 variable "github_repositories" {
   description = <<-EOT
-    GitHub repositories whose workflows may assume the role, as `<owner>/<repo>` slugs. The repository may be `*` to trust every repository of the owner (`<owner>/*`). The owner can be an organization or a user. Passed to the terraform-gh-oidc-trust-policy module, which matches GitHub's immutable `sub` claim.
+    GitHub repositories allowed to assume the role, as `<owner>/<repo>` slugs. The repository may be `*` to trust every repository of the owner (`<owner>/*`). The owner can be an organization or a user.
+
+    The numeric owner and repository IDs are looked up with the GitHub provider, and the trust policy matches GitHub's immutable `sub` claim (`repo:<owner>@<owner_id>/<repo>@<repo_id>:*`), so a recycled owner or repository name cannot assume the role.
   EOT
   type        = list(string)
 
