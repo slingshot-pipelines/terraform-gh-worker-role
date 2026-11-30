@@ -9,10 +9,9 @@ mock_provider "aws" {
 mock_provider "github" {}
 
 override_data {
-  target = module.trust_policy.data.github_organization.this["octo-org"]
+  target = module.trust_policy.data.github_rest_api.owner["octo-org"]
   values = {
-    id    = "123456"
-    login = "octo-org"
+    body = "{\"login\":\"octo-org\",\"id\":123456,\"type\":\"Organization\"}"
   }
 }
 
@@ -32,11 +31,8 @@ override_data {
 }
 
 variables {
-  name = "gh-worker"
-  github_repositories = [{
-    owner            = { type = "organization", name = "octo-org" }
-    repository_names = ["octo-repo"]
-  }]
+  name                = "gh-worker"
+  github_repositories = ["octo-org/octo-repo"]
 }
 
 run "minimal_role" {
@@ -96,6 +92,14 @@ run "rejects_empty_repositories" {
   command = plan
   variables {
     github_repositories = []
+  }
+  expect_failures = [var.github_repositories]
+}
+
+run "rejects_bad_slug" {
+  command = plan
+  variables {
+    github_repositories = ["octo-org"]
   }
   expect_failures = [var.github_repositories]
 }

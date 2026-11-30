@@ -4,7 +4,7 @@ Terraform module that creates an IAM role assumed by GitHub Actions via OIDC. Th
 
 ## Conventions
 
-- `github_repositories` is passed through unchanged to the trust policy module: `{ owner = { type, name }, repository_names }`, where a repository name may be `*`.
+- `github_repositories` is passed through unchanged to the trust policy module: a list of `<owner>/<repo>` slugs, where the repo may be `*`.
 - The role stays minimal: optional inline policy and permissions boundary only, no managed policy attachments.
 - The trust module source in `main.tf` is pinned to a branch for now; replace it with a release tag once released.
 - Tests live in `tests/` and run with `terraform test` (providers mocked, module data overridden).

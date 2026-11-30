@@ -5,15 +5,9 @@ variable "name" {
 
 variable "github_repositories" {
   description = <<-EOT
-    GitHub repositories whose workflows may assume the role, grouped by owner. Each entry has an `owner` (`type` is `organization` or `user`, `name` is its login) and a list of `repository_names`, each of which may be `*` to trust every repository of that owner. Passed to the terraform-gh-oidc-trust-policy module, which matches GitHub's immutable `sub` claim.
+    GitHub repositories whose workflows may assume the role, as `<owner>/<repo>` slugs. The repository may be `*` to trust every repository of the owner (`<owner>/*`). The owner can be an organization or a user. Passed to the terraform-gh-oidc-trust-policy module, which matches GitHub's immutable `sub` claim.
   EOT
-  type = list(object({
-    owner = object({
-      type = string
-      name = string
-    })
-    repository_names = list(string)
-  }))
+  type        = list(string)
 
   validation {
     condition     = length(var.github_repositories) > 0
@@ -21,8 +15,8 @@ variable "github_repositories" {
   }
 
   validation {
-    condition     = alltrue([for r in var.github_repositories : length(r.repository_names) > 0])
-    error_message = "Every github_repositories entry must have at least one repository_names element (use \"*\" for all repositories of the owner)."
+    condition     = alltrue([for s in var.github_repositories : can(regex("^[^/*\\s]+/([^/*\\s]+|\\*)$", s))])
+    error_message = "Every github_repositories element must be an \"<owner>/<repo>\" slug. The only wildcard allowed is a repo of exactly \"*\"."
   }
 }
 

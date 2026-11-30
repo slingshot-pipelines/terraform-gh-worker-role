@@ -24,17 +24,15 @@ module "worker_role" {
   name = "github-actions-worker"
 
   github_repositories = [
-    {
-      owner            = { type = "organization", name = "octo-org" }
-      repository_names = ["octo-repo", "another-repo"]
-    },
+    "octo-org/octo-repo",
+    "octo-org/another-repo",
   ]
 
   inline_policy_json = data.aws_iam_policy_document.permissions.json
 }
 ```
 
-Use `repository_names = ["*"]` to trust every repository of an owner.
+`github_repositories` is a list of `<owner>/<repo>` slugs; the owner may be an organization or a user. Use `octo-org/*` to trust every repository of an owner.
 
 ## Requirements
 
