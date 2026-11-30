@@ -60,7 +60,7 @@ module "worker_role" {
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_trust_policy"></a> [trust\_policy](#module\_trust\_policy) | git::https://github.com/slingshot-pipelines/terraform-gh-oidc-trust-policy.git | claude/magical-lamport-nxamw9 |
+| <a name="module_trust_policy"></a> [trust\_policy](#module\_trust\_policy) | git::https://github.com/slingshot-pipelines/terraform-gh-oidc-trust-policy.git | v0 |
 
 ## Resources
 
